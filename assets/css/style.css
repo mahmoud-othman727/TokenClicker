@@ -53,10 +53,10 @@ input { width: 100%; padding: .55rem; border-radius: 6px; border: 1px solid var(
 
 /* Game layout: one column on phones, two on wider screens */
 .game { display: grid; gap: 1rem; }
-.bake { text-align: center; }
-.cookie-btn { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 50%; }
-.cookie-btn img { display: block; width: min(220px, 60vw); height: auto; margin: 0 auto; transition: transform .05s; }
-.cookie-btn:active img { transform: scale(.94); }
+.generate { text-align: center; }
+.token-btn { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 50%; }
+.token-btn img { display: block; width: min(220px, 60vw); height: auto; margin: 0 auto; transition: transform .05s; }
+.token-btn:active img { transform: scale(.94); }
 .upgrade {
   display: grid; width: 100%; text-align: left; gap: .1rem; margin-bottom: .5rem; padding: .6rem .75rem;
   background: #0b1324; color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: inherit; cursor: pointer;
@@ -75,5 +75,5 @@ td input { width: 7rem; }
   .game { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cookie-btn img { transition: none; }
+  .token-btn img { transition: none; }
 }
