@@ -16,4 +16,4 @@
 </section>
 <?php 
   require __DIR__ . '/includes/footer.php'; // add footer at end 
- ?> 
+ ?>

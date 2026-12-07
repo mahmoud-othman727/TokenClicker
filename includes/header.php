@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?php echo e($title); ?> - Crumb Counter</title>
+  <title><?php echo e($title); ?> - Token Counter</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <header class="site-header">
-  <a class="brand" href="index.php">Crumb Counter</a>
+  <a class="brand" href="index.php">Token Counter</a>
   <nav aria-label="Main">
     <?php if ($user): ?> <!-- if user is logged in -->
       <a href="game.php">Play</a>
