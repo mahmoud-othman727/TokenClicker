@@ -92,7 +92,7 @@ function buy_upgrade(int $uid, int $upgradeId): ?string {
 
 // reset the run (tokens + upgrade levels), but total_bought and rebirths are kept.
 function do_rebirth(int $uid): ?string {
-    $generated=(float)db_value('SELECT run_baked FROM game_state WHERE user_id = ?', [$uid]);
+    $generated=(float)db_value('SELECT run_generated FROM game_state WHERE user_id = ?', [$uid]);
     if ($generated < REBIRTH_COST) return 'Generate '. number_format(REBIRTH_COST) .' tokens in one run to rebirth.';
 
     db_run('UPDATE game_state SET tokens = 0, run_generated = 0, rebirths = rebirths + 1 WHERE user_id = ?', [$uid]); // reset stats
