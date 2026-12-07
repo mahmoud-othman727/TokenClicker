@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__.'/includes/auth.php'; 
-require_once __DIR__.'/includes/db.php'; // establish connection with db (if doesnt exist)
+require_once __DIR__.'/includes/auth.php'; // required session information
+require_once __DIR__.'/includes/db.php'; // required db connection (if doesnt exist)
 
 $errors = [];
 $username = '';
