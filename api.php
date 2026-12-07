@@ -16,7 +16,7 @@ $action = $_POST['action']; // buy or rebirth
 $error = null;
 
 $conn=db();
-$conn->begin_transation();
+$conn->begin_transaction();
 sync_game($uid, $_POST['clicks']); // add tokens since last sync
 if ($action === 'buy') {
     $error = buy_upgrade($uid, ($_POST['upgrade_id']));

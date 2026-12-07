@@ -8,8 +8,8 @@ let pending = 0;       // clicks not yet sent to the server
 const rows = {};       // upgrade id -> { btn, name, cost }
 
 function gain(n) {
-  state.cookies += n;
-  state.run_baked += n;
+  state.tokens += n;
+  state.run_generated += n;
 }
 
 async function send(action, extra = {}) {
@@ -19,7 +19,7 @@ async function send(action, extra = {}) {
   try {
     const res = await fetch('api.php', { method: 'POST', body });
     const data = await res.json();
-    if (data.cookies === undefined) { showMsg(data.error || 'Something went wrong.'); return; }
+    if (data.tokens === undefined) { showMsg(data.error || 'Something went wrong.'); return; }
     state = data;
     gain(pending * state.click); // clicks made while the request was in flight
     showMsg(data.error);
@@ -78,13 +78,13 @@ function render() {
 
 // Cheap updates that run every tick
 function refreshLive() {
-  $('cookies').textContent = fmt(state.cookies);
-  $('run-baked').textContent = fmt(state.run_baked);
-  Object.values(rows).forEach((r) => { r.btn.disabled = state.cookies < Number(r.btn.dataset.cost); });
-  $('rebirth-btn').disabled = state.run_baked < state.rebirth_cost;
+  $('tokens').textContent = fmt(state.tokens);
+  $('run-generated').textContent = fmt(state.run_generated);
+  Object.values(rows).forEach((r) => { r.btn.disabled = state.tokens < Number(r.btn.dataset.cost); });
+  $('rebirth-btn').disabled = state.run_generated < state.rebirth_cost;
 }
 
-$('cookie').addEventListener('click', () => {
+$('token').addEventListener('click', () => {
   if (!state) return;
   pending++;
   gain(state.click);
@@ -92,7 +92,7 @@ $('cookie').addEventListener('click', () => {
 });
 
 $('rebirth-btn').addEventListener('click', () => {
-  if (confirm('Rebirth? You keep your bonus but lose cookies and upgrade levels.')) send('rebirth');
+  if (confirm('Rebirth? You keep your bonus but lose tokens and upgrade levels.')) send('rebirth');
 });
 
 setInterval(() => { if (state) { gain(state.cps / 10); refreshLive(); } }, 100);
