@@ -18,7 +18,6 @@ async function send(action, extra = {}) {
   const body = new URLSearchParams({ action, clicks: sent, ...extra });
   try {
     const res = await fetch('api.php', { method: 'POST', body });
-    if (res.status === 401) { location.href = 'login.php'; return; }
     const data = await res.json();
     if (data.cookies === undefined) { showMsg(data.error || 'Something went wrong.'); return; }
     state = data;
