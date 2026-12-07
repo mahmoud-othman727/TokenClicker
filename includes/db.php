@@ -27,7 +27,7 @@ function db_run(string $sql, array $params = []): mysqli_stmt { // separate inpu
     return $stmt; // return query result
 }
 
-// All rows as an array of associative arrays
+// return all rows as an array of arrays that each hold one row
 function db_all(string $sql, array $params = []): array { 
     return db_run($sql, $params)->get_result()->fetch_all(MYSQLI_ASSOC); 
 }
