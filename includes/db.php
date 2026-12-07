@@ -42,8 +42,3 @@ function db_value(string $sql, array $params = []) {
     $row = db_row($sql, $params);
     return $row ? reset($row) : null;
 }
-
-// INSERT / UPDATE / DELETE; returns affected rows
-function db_exec(string $sql, array $params = []): int {
-    return db_run($sql, $params)->affected_rows;
-}
