@@ -1,3 +1,4 @@
+-- database creation script
 CREATE DATABASE IF NOT EXISTS token_generator;
 USE token_generator;
 

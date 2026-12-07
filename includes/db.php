@@ -1,5 +1,5 @@
 <?php
-// MySQLi connection + small helpers. Edit the constants to match your MySQL setup.
+// MySQLi connection 
 const DB_HOST = '127.0.0.1';   // use 127.0.0.1 (TCP) rather than 'localhost' (socket) to avoid socket-path problems
 const DB_PORT = 3306;          // MAMP often uses 8889
 const DB_NAME = 'cookie_clicker';
