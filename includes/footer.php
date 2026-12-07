@@ -1,4 +1,4 @@
-</main>
-<footer class="site-footer">CMPS246 Web Programming project · Cookie art is an original SVG.</footer>
-</body>
+        </main> <!-- close main part -->
+        <footer class="site-footer">Generate more tokens!</footer>
+    </body>
 </html>
