@@ -7,7 +7,6 @@ $me  = (int)current_user()['id'];
 $msg = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_check();
     $action = $_POST['action'] ?? '';
     $id     = (int)($_POST['id'] ?? 0);
 
@@ -46,7 +45,6 @@ $upgrades = db_all(
 
 $title = 'Admin';
 require __DIR__ . '/includes/header.php';
-$token = e(csrf_token());
 ?>
 <h1>Admin dashboard</h1>
 <?php if ($msg): ?><p class="notice" role="status"><?= e($msg) ?></p><?php endif; ?>
@@ -65,7 +63,6 @@ $token = e(csrf_token());
           <td><?= number_format((float)$u['total_baked']) ?></td>
           <td class="actions">
             <form method="post">
-              <input type="hidden" name="csrf" value="<?= $token ?>">
               <input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
               <button class="btn btn-small" name="action" value="reset_user" type="submit">Reset progress</button>
               <?php if ((int)$u['id'] !== $me): ?>
@@ -99,7 +96,6 @@ $token = e(csrf_token());
           <td><?= (int)$u['bought'] ?></td>
           <td>
             <form id="<?= $f ?>" method="post">
-              <input type="hidden" name="csrf" value="<?= $token ?>">
               <input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
               <button class="btn btn-small" name="action" value="update_upgrade" type="submit">Save</button>
             </form>

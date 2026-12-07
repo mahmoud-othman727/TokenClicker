@@ -3,7 +3,6 @@ require_once __DIR__ . '/includes/auth.php';
 require_login();
 
 $title = 'Play';
-$bodyAttrs = 'data-csrf="' . e(csrf_token()) . '"';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="game">

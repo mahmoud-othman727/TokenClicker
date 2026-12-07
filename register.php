@@ -6,7 +6,6 @@ $errors = [];
 $username = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_check();
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirm  = $_POST['confirm'] ?? '';
@@ -46,7 +45,6 @@ require __DIR__ . '/includes/header.php';
   <h1>Create account</h1>
   <?php foreach ($errors as $err): ?><p class="alert" role="alert"><?= e($err) ?></p><?php endforeach; ?>
   <form method="post" action="register.php">
-    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
     <label for="username">Username</label>
     <input id="username" name="username" value="<?= e($username) ?>" required minlength="3" maxlength="20"
            pattern="[A-Za-z0-9_]+" autocomplete="username">

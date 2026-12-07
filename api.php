@@ -13,10 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     exit(json_encode(['error' => 'POST only.']));
 }
-if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
-    http_response_code(400);
-    exit(json_encode(['error' => 'Invalid token. Reload the page.']));
-}
 
 $uid    = (int)current_user()['id'];
 $action = $_POST['action'] ?? 'sync';

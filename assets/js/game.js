@@ -1,6 +1,5 @@
 // Client side: shows the game and talks to api.php.
 // The server stays the source of truth; the browser only predicts between syncs.
-const csrf = document.body.dataset.csrf;
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 }).format(Math.floor(n));
 
@@ -16,7 +15,7 @@ function gain(n) {
 async function send(action, extra = {}) {
   const sent = pending;
   pending = 0;
-  const body = new URLSearchParams({ action, clicks: sent, csrf, ...extra });
+  const body = new URLSearchParams({ action, clicks: sent, ...extra });
   try {
     const res = await fetch('api.php', { method: 'POST', body });
     if (res.status === 401) { location.href = 'login.php'; return; }
