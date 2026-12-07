@@ -7,11 +7,11 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $row = db_row(
-        'SELECT id, username, password_hash, role FROM users WHERE username = ?',
+        'SELECT id, username, password, role FROM users WHERE username = ?',
         [trim($_POST['username'] ?? '')]
     );
 
-    if ($row && password_verify($_POST['password'] ?? '', $row['password_hash'])) {
+    if ($row && $row['password'] === ($_POST['password'] ?? '')) {
         session_regenerate_id(true);
         $_SESSION['user'] = ['id' => (int)$row['id'], 'username' => $row['username'], 'role' => $row['role']];
         header('Location: game.php');

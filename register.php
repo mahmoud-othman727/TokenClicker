@@ -26,8 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             // New accounts are always players; admins are promoted from admin.php
             db_exec(
-                "INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'player')",
-                [$username, password_hash($password, PASSWORD_DEFAULT)]
+                "INSERT INTO users (username, password, role) VALUES (?, ?, 'player')",
+                [$username, $password]
             );
             header('Location: login.php?registered=1');
             exit;
